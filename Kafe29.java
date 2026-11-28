@@ -1,5 +1,6 @@
 public class Kafe29 {
     public static void Menu(String namaPelanggan, boolean isMember){
+        System.out.println("Selamat datang, " + namaPelanggan + "!");
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
