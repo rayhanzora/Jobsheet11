@@ -3,14 +3,12 @@ package Jobsheet11;
 import java.util.Scanner;
 
 public class Kafe29 {
-    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung){
+    public static void Menu(String namaPelanggan, boolean isMember){
         System.out.println("Selamat datang, " + namaPelanggan + "!");
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
         }
-        if (jamKunjung >= 14 && jamKunjung <= 16) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
-        }
+        
         System.out.println("===== MENU RESTO KAFE =====");
         System.out.println("1. Kopi Hitam - Rp 15,000");
         System.out.println("2. Cappuccino - Rp 20,000");
@@ -21,16 +19,24 @@ public class Kafe29 {
         System.out.println("===========================");
         System.out.println("Silahkan pilih menu yang anda inginkan");
     }
+    public static int hitungTotalHarga29(int pilihanMenu, int banyakItem){
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
+    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        Menu("Andi", true);
 
-        System.out.print("Masukkan nama pelanggan: ");
-        String nama = sc.nextLine();
-        System.out.print("Apakah member (y/n)? ");
-        boolean member = sc.next().equalsIgnoreCase("y");
-        System.out.print("Masukkan jam kunjung (0-23): ");
-        int jam = sc.nextInt();
+        System.out.print("Masukkan nomor menu yang ingin anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = sc.nextInt();
 
-        Menu(nama, member, jam);
+        int totalBayar = hitungTotalHarga29(pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        sc.close();
     }
 }
